@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# The jex launcher. It compiles the CLI the first time it runs (and again whenever the
+# CLI's source changes), then runs it. Needs JDK 21 or newer.
+set -euo pipefail
+
+# Find the jex folder, even when this script is reached through a symlink.
+script="${BASH_SOURCE[0]}"
+while [ -L "$script" ]; do
+  target="$(readlink "$script")"
+  case "$target" in
+    /*) script="$target" ;;
+    *) script="$(dirname "$script")/$target" ;;
+  esac
+done
+JEX_HOME="$(cd "$(dirname "$script")/.." && pwd)"
+
+if ! command -v javac >/dev/null 2>&1; then
+  echo "✗ jex needs a JDK (21 or newer), and javac isn't on your PATH." >&2
+  echo "  macOS: brew install openjdk@21    others: https://adoptium.net" >&2
+  exit 1
+fi
+
+src="$JEX_HOME/cli/src"
+out="$JEX_HOME/cli/build"
+stamp="$out/.built"
+
+if [ ! -f "$stamp" ] || [ -n "$(find "$src" -name '*.java' -newer "$stamp" -print -quit)" ]; then
+  rm -rf "$out"
+  mkdir -p "$out"
+  find "$src" -name '*.java' | sed 's/.*/"&"/' > "$out/sources.txt"
+  javac --release 21 -encoding UTF-8 -d "$out" @"$out/sources.txt"
+  touch "$stamp"
+fi
+
+exec java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Djex.home="$JEX_HOME" -cp "$out" jex.cli.Main "$@"

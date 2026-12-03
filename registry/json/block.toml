@@ -1,0 +1,5 @@
+name = "json"
+version = "0.1.0"
+purpose = "Read and write JSON, straight into records"
+requires = []
+wire = "Json.read(text, MyRecord.class) and Json.write(value). No setup."

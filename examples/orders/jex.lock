@@ -1,0 +1,35 @@
+# Written by jex: the blocks this project added, and the files each one put here.
+# Untouched copies of those files live in .jex/base/, so `jex update` can merge
+# upstream changes with your edits. Commit both.
+
+[blocks.db]
+version = "0.1.0"
+files = [
+  "src/main/java/jex/db/Db.java",
+  "src/main/java/jex/db/DbException.java",
+  "src/main/java/jex/db/Rows.java",
+  "src/test/java/jex/db/DbTest.java",
+  "src/main/java/jex/db/README.md",
+]
+
+[blocks.http]
+version = "0.1.0"
+files = [
+  "src/main/java/jex/http/HttpError.java",
+  "src/main/java/jex/http/Request.java",
+  "src/main/java/jex/http/Response.java",
+  "src/main/java/jex/http/Router.java",
+  "src/main/java/jex/http/Server.java",
+  "src/test/java/jex/http/RouterTest.java",
+  "src/test/java/jex/http/ServerTest.java",
+  "src/main/java/jex/http/README.md",
+]
+
+[blocks.json]
+version = "0.1.0"
+files = [
+  "src/main/java/jex/json/Json.java",
+  "src/main/java/jex/json/JsonException.java",
+  "src/test/java/jex/json/JsonTest.java",
+  "src/main/java/jex/json/README.md",
+]

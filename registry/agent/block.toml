@@ -1,0 +1,6 @@
+name = "agent"
+version = "0.1.0"
+purpose = "Claude plus your Java methods as tools, in a loop you can read"
+requires = ["json"]
+dependencies = ["com.anthropic:anthropic-java:3.3.0"]
+wire = "var agent = new Agent().instructions(\"...\").tool(\"name\", \"what it does\", Input.class, in -> ...); agent.ask(\"...\"). Set ANTHROPIC_API_KEY first."

@@ -1,0 +1,5 @@
+name = "http"
+version = "0.1.0"
+purpose = "Route HTTP requests to plain functions"
+requires = ["json"]
+wire = "In main(): var router = new Router().get(\"/path\", req -> ...); Server.start(8080, router);"

@@ -1,0 +1,6 @@
+name = "db"
+version = "0.1.0"
+purpose = "Run SQL and get records back"
+requires = []
+test-dependencies = ["com.h2database:h2:2.3.232"]
+wire = "In main(): var db = Db.connect(System.getenv(\"DB_URL\")); then pass db to the classes that need it. Add your database's JDBC driver to pom.xml (see the README)."

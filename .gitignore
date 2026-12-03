@@ -1,0 +1,4 @@
+cli/build/
+target/
+*.upstream
+.DS_Store
